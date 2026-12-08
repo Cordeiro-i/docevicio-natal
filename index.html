@@ -303,6 +303,11 @@ a{color:inherit}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rise,.reveal{opacity:1;transform:none}
 }
+.fill{margin-top:4px}
+.fill-t{display:block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--berry);margin-bottom:6px}
+.fill ul{list-style:none;display:flex;flex-direction:column;gap:4px;margin:0;padding:0}
+.fill li{position:relative;padding-left:18px;font-size:16px;line-height:1.3;color:var(--ink,#1d3a2c);font-weight:500}
+.fill li::before{content:"";position:absolute;left:2px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 </style>
 </head>
 <body>
@@ -383,13 +388,13 @@ a{color:inherit}
     <section class="section" id="tacas">
       <div class="sec-head reveal">
         <div><span class="sec-num">nº 01</span><h2>Taça <i>da felicidade</i></h2></div>
-        <p>Sobremesas em camadas, servidas na taça. Em média 1,200 kg — perfeitas para dividir na ceia.</p>
+        <p>Sobremesas em camadas, servidas na taça. Em média 1,500 kg — perfeitas para dividir na ceia.</p>
       </div>
       <div class="grid grid--3" data-render="tacas"></div>
       <div class="listblock reveal">
         <div class="listblock__img"><img src="img/taca-uva.jpg" alt="Taça bombom de uva" loading="lazy"></div>
         <div class="listblock__body">
-          <h3>Mais sabores de taça</h3><span class="meta">Peso: aproximadamente 1,200 kg</span>
+          <h3>Mais sabores de taça</h3><span class="meta">Peso: aproximadamente 1,500 kg</span>
           <ul class="rows" data-render="tacas2"></ul>
         </div>
       </div>
@@ -399,12 +404,12 @@ a{color:inherit}
     <section class="section" id="colomba">
       <div class="sec-head reveal">
         <div><span class="sec-num">nº 02</span><h2>Colomba <i>para a ceia toda</i></h2></div>
-        <p>A versão família das nossas sobremesas: travessa generosa de aproximadamente 1,700 kg.</p>
+        <p>A versão família das nossas sobremesas: travessa generosa de aproximadamente 2,000 kg.</p>
       </div>
       <div class="listblock listblock--flip reveal">
         <div class="listblock__img"><img src="img/colomba.jpg" alt="Colomba com morangos e raspas de chocolate" loading="lazy"></div>
         <div class="listblock__body">
-          <h3>Escolha o sabor</h3><span class="meta">Peso: aproximadamente 1,700 kg</span>
+          <h3>Escolha o sabor</h3><span class="meta">Peso: aproximadamente 2,000 kg</span>
           <ul class="rows" data-render="colomba"></ul>
         </div>
       </div>
@@ -551,9 +556,9 @@ if(!PROMO){
 /* ===== Cardápio (preços originais do PDF; o desconto é calculado) ===== */
 const MENU = {
   tacas: [
-    {n:"Super Brownnie", d:"Camadas de Nutella, morangos fresquinhos, mousse cremoso de Ninho e pedaços de brownie.", m:"Em média 1,200 kg", p:130, img:"taca-super-brownie.jpg", b:"Mais pedida"},
-    {n:"Red Velvet", d:"Camadas de bolo Red Velvet macio e fofinho, intercaladas com um delicioso creme branco aveludado.", m:"Em média 1,200 kg", p:130, img:"taca-red-velvet.jpg"},
-    {n:"Brownnie com Maracujá", d:"Brownie macio e intenso com mousse de maracujá suave e refrescante — o doce e o azedinho na medida.", m:"Em média 1,200 kg", p:130, img:"taca-brownie-maracuja.jpg"}
+    {n:"Super Brownnie", d:"Camadas de Nutella, morangos fresquinhos, mousse cremoso de Ninho e pedaços de brownie.", m:"Em média 1,500 kg", p:130, img:"taca-super-brownie.jpg", b:"Mais pedida"},
+    {n:"Red Velvet", d:"Camadas de bolo Red Velvet macio e fofinho, intercaladas com um delicioso creme branco aveludado.", m:"Em média 1,500 kg", p:130, img:"taca-red-velvet.jpg"},
+    {n:"Brownnie com Maracujá", d:"Brownie macio e intenso com mousse de maracujá suave e refrescante — o doce e o azedinho na medida.", m:"Em média 1,500 kg", p:130, img:"taca-brownie-maracuja.jpg"}
   ],
   tacas2: [
     {n:"Delícia de Abacaxi", k:"Taça", p:115},
@@ -569,8 +574,8 @@ const MENU = {
     {n:"Sagu ao vinho", k:"Colomba", p:185}
   ],
   sagu: [
-    {n:"Colomba Sagu ao vinho", s:"aprox. 1,700 kg", p:185},
-    {n:"Taça Sagu ao vinho", s:"aprox. 1,200 kg", p:105}
+    {n:"Colomba Sagu ao vinho", s:"aprox. 2,000 kg", p:185},
+    {n:"Taça Sagu ao vinho", s:"aprox. 1,500 kg", p:105}
   ],
   sobremesas: [
     {n:"Cheesecake com frutas vermelhas ou goiabada", d:"Cheesecake cremoso com base crocante e uma calda irresistível de morangos ou goiabada.", m:"Em média 2,200 kg", p:185, img:"cheesecake.jpg"},
@@ -585,11 +590,11 @@ const MENU = {
     {n:"Recheada de Nutella", d:"Recheio generoso de Nutella para quem ama chocolate.", m:"Rabanada · por kg", p:105, u:"/kg", img:"rabanada-nutella.jpg"}
   ],
   bolos: [
-    {n:"Bolo Decorado", d:"Massa chocolate ou baunilha. Sugestões: Ninho trufado com Nutella · Ninho trufado com Morango · Creme de Nozes + Ninho trufado com Morango · Delícia de Abacaxi + Côco · Mousse de Maracujá + Côco.", m:"Por kg", p:85, u:"/kg", img:"bolo-decorado.jpg"},
-    {n:"Red Velvet", d:"Camadas de massa aveludada. Recheios: Cream Cheese com frutas vermelhas · Ninho trufado com morango.", m:"Por kg", p:105, u:"/kg", img:"bolo-redvelvet.jpg"}
+    {n:"Bolo Decorado", d:"Massa chocolate ou baunilha.", r:["Ninho trufado com Nutella","Ninho trufado com Morango","Creme de Nozes + Ninho trufado com Morango","Delícia de Abacaxi + Côco","Mousse de Maracujá + Côco"], m:"Por kg", p:85, u:"/kg", img:"bolo-decorado.jpg"},
+    {n:"Red Velvet", d:"Camadas de massa aveludada.", r:["Cream Cheese com frutas vermelhas","Ninho trufado com Morango"], m:"Por kg", p:105, u:"/kg", img:"bolo-redvelvet.jpg"}
   ],
   presentes: [
-    {n:"Panetones", d:"Ingredientes selecionados, massa macia e recheios irresistíveis. Perfeitos para presentear ou compartilhar.", m:"Artesanal", img:"panetone.jpg", variants:[{n:"Chocotone",p:50},{n:"Frutas",p:45}]},
+    {n:"Panetones", d:"Ingredientes selecionados, massa macia e recheios irresistíveis. Perfeitos para presentear ou compartilhar.", m:"Artesanal", img:"panetone.jpg", variants:[{n:"Panetone",p:45},{n:"Chocotone",p:50}]},
     {n:"Biscoitos no pote", d:"Biscoitos natalinos artesanais, com aquele sabor que traz aconchego.", m:"Pote", p:30, img:"biscoito-pote.jpg", f:["Cacau","Baunilha","Gingerbread"]},
     {n:"Biscoitos no saquinho", d:"Um mimo cheio de sabor, carinho e magia natalina.", m:"Saquinho", p:15, img:"biscoito-saquinho.jpg", f:["Cacau","Baunilha","Gingerbread"]},
     {n:"Pipoca presenteável", d:"Pipocas gourmet em caixinhas especiais de Natal.", m:"150 g", p:25, img:"pipoca.jpg", f:["Chocolate","Ninho"]}
@@ -615,6 +620,7 @@ function card(it){
       <span class="meta">${it.m}</span>
       <h3>${it.n}</h3>
       <p>${it.d}</p>
+      ${it.r?`<div class="fill"><span class="fill-t">Recheios</span><ul>${it.r.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}
       ${it.f?`<div class="flavors">${it.f.map(x=>`<span>${x}</span>`).join("")}</div>`:""}
       <div class="card__foot">${inner}</div>
     </div>
