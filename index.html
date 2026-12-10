@@ -211,6 +211,7 @@ a{color:inherit}
 .flavors span{font-size:.78rem;font-weight:600;padding:.28rem .65rem;border-radius:99px;background:rgba(143,168,119,.2);color:var(--pine)}
 .split-prices{display:flex;gap:1.6rem;flex-wrap:wrap}
 .split-prices > div > .meta{display:block;margin-bottom:.2rem}
+.variant-order{display:flex;align-items:center;gap:.45rem}
 
 /* ---------- gallery: nossa mesa ---------- */
 .mesa{margin-top:clamp(4rem,9vw,7rem);background:var(--pine-deep);color:var(--paper);padding:clamp(4rem,8vw,6.5rem) 0;position:relative;overflow:hidden}
@@ -612,7 +613,7 @@ const priceHTML = (p,u="") => `<div class="price">${PROMO?`<span class="was">${b
 
 function card(it){
   const inner = it.variants
-    ? `<div class="split-prices">${it.variants.map(v=>`<div><span class="meta">${v.n}</span>${priceHTML(v.p)}</div>`).join("")}</div>${orderBtn(it.n+" ("+it.variants.map(v=>v.n).join(" / ")+")", it.variants[0].p)}`
+    ? `<div class="split-prices">${it.variants.map(v=>`<div><span class="meta">${esc(v.n)}</span><div class="variant-order">${priceHTML(v.p)}${orderBtn(v.n,v.p)}</div></div>`).join("")}</div>`
     : `${priceHTML(it.p,it.u)}${orderBtn(it.n,it.p,it.u)}`;
   return `<article class="card reveal">
     <div class="card__img"><img src="img/${it.img}" alt="${esc(it.n)}" loading="lazy">${it.b?`<span class="card__badge">${it.b}</span>`:""}</div>
